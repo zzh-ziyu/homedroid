@@ -42,8 +42,11 @@ android {
         minSdk = 26
         targetSdk = 36
         // Reserve ten Android version codes per release (1.2.2 = 12020, 0.9.9 = 9090).
-        versionCode = 12020
-        versionName = "1.2.2"
+        // Fork (zhcn) builds use the reserved slots above the upstream base:
+        // 1.2.2-zhcn.1 = 12021, zhcn.2 = 12022, ... (up to zhcn.9 = 12029),
+        // so each fork release upgrades in place and never collides with upstream.
+        versionCode = 12021
+        versionName = "1.2.2-zhcn.1"
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 

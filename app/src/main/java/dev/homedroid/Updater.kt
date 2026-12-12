@@ -27,7 +27,7 @@ import java.net.URL
  * Android 12 and later once Homedroid itself installed the version being replaced.
  */
 object Updater {
-    private const val REPO = "sudiptacmd/homedroid"
+    private const val REPO = "zzh-ziyu/homedroid" // fork: check fork releases, not upstream
     private const val CHANNEL = "updates"
     private const val NOTIFICATION_ID = 2
     private const val CHECK_EVERY_MS = 6 * 3600_000L
@@ -230,7 +230,13 @@ object Updater {
             val d = x.getOrElse(i) { 0 } - y.getOrElse(i) { 0 }
             if (d != 0) return d > 0
         }
-        return '-' in b && '-' !in a
+        // Fork suffixes carry a build number (1.2.2-zhcn.2 > 1.2.2-zhcn.1).
+        fun suffix(v: String) = v.substringAfter('-', "").substringAfterLast('.').toIntOrNull() ?: 0
+        return when {
+            '-' in b && '-' !in a -> true
+            '-' in a && '-' in b -> suffix(a) > suffix(b)
+            else -> false
+        }
     }
 
     /** Result of a PackageInstaller session. */

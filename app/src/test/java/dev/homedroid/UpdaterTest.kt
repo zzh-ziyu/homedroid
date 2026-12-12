@@ -29,4 +29,10 @@ class UpdaterTest {
         assertFalse(Updater.newer("0.9.3-beta", "0.9.3-beta"))
         assertTrue(Updater.newer("0.9.10-beta", "0.9.9-beta"))
     }
+
+    @Test fun forkBuildSuffixIncrements() {
+        assertTrue(Updater.newer("1.2.2-zhcn.2", "1.2.2-zhcn.1"))
+        assertFalse(Updater.newer("1.2.2-zhcn.1", "1.2.2-zhcn.1"))
+        assertFalse(Updater.newer("1.2.2-zhcn.1", "1.2.2-zhcn.2"))
+    }
 }
